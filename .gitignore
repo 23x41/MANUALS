@@ -1,0 +1,13 @@
+__pycache__/
+# fetched and built by bash-x86/setup.sh
+bash-x86/vendor/
+bash-x86/labs/*
+!bash-x86/labs/*.c
+!bash-x86/labs/*.asm
+# generated
+bash-x86/book.html
+bash-x86/draft.pdf
+# raw traces containing local paths
+bash-x86/listings/notfound.txt.*
+bash-x86/listings/tree.txt
+bash-x86/listings/execbt.txt

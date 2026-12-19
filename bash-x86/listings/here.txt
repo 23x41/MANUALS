@@ -1,0 +1,75 @@
+72993 execve("/bin/bash", ["/bin/bash", "--norc", "-c", "cat <<< hello"], 0x7ffca0f930e0 /* 74 vars */) = 0
+72993 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+72993 close(3)                          = 0
+72993 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/libtinfo.so.6", O_RDONLY|O_CLOEXEC) = 3
+72993 read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832
+72993 close(3)                          = 0
+72993 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+72993 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\340\241\2\0\0\0\0\0"..., 832) = 832
+72993 close(3)                          = 0
+72993 openat(AT_FDCWD, "/dev/tty", O_RDWR|O_NONBLOCK) = -1 ENXIO (No such device or address)
+72993 openat(AT_FDCWD, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3
+72993 close(3)                          = 0
+72993 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache", O_RDONLY|O_CLOEXEC) = 3
+72993 close(3)                          = 0
+72993 rt_sigprocmask(SIG_BLOCK, NULL, [], 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, NULL, [], 8) = 0
+72993 getpid()                          = 72993
+72993 getpid()                          = 72993
+72993 getpid()                          = 72993
+72993 openat(AT_FDCWD, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en_US.utf8/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en_US/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en.UTF-8/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en.utf8/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 openat(AT_FDCWD, "/usr/share/locale/en/LC_MESSAGES/bash.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+72993 rt_sigprocmask(SIG_BLOCK, NULL, [], 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, NULL, [], 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, NULL, [], 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, [INT TERM CHLD], [], 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, ~[], [INT TERM CHLD], 8) = 0
+72993 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f8d94b75a10) = 72994
+72993 rt_sigprocmask(SIG_SETMASK, [INT TERM CHLD], NULL, 8) = 0
+72993 rt_sigprocmask(SIG_SETMASK, [] <unfinished ...>
+72994 rt_sigprocmask(SIG_SETMASK, [INT TERM CHLD] <unfinished ...>
+72993 <... rt_sigprocmask resumed>, NULL, 8) = 0
+72994 <... rt_sigprocmask resumed>, NULL, 8) = 0
+72993 rt_sigprocmask(SIG_BLOCK, [CHLD], [], 8) = 0
+72994 getpid( <unfinished ...>
+72993 rt_sigprocmask(SIG_SETMASK, [] <unfinished ...>
+72994 <... getpid resumed>)             = 72994
+72993 <... rt_sigprocmask resumed>, NULL, 8) = 0
+72994 rt_sigprocmask(SIG_SETMASK, [] <unfinished ...>
+72993 rt_sigprocmask(SIG_BLOCK, [CHLD] <unfinished ...>
+72994 <... rt_sigprocmask resumed>, NULL, 8) = 0
+72993 <... rt_sigprocmask resumed>, [], 8) = 0
+72993 wait4(-1 <unfinished ...>
+72994 pipe2([3, 4], 0)                  = 0
+72994 fcntl(4, F_GETPIPE_SZ)            = 65536
+72994 write(4, "hello\n", 6)            = 6
+72994 close(4)                          = 0
+72994 dup2(3, 0)                        = 0
+72994 close(3)                          = 0
+72994 execve("/usr/bin/cat", ["cat"], 0x555e338f0b60 /* 74 vars */) = 0
+72994 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+72994 close(3)                          = 0
+72994 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+72994 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\340\241\2\0\0\0\0\0"..., 832) = 832
+72994 close(3)                          = 0
+72994 openat(AT_FDCWD, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3
+72994 close(3)                          = 0
+72994 read(0, "hello\n", 262144)        = 6
+72994 write(1, "hello\n", 6)            = 6
+72994 read(0, "", 262144)               = 0
+72994 close(0)                          = 0
+72994 close(1)                          = 0
+72994 close(2)                          = 0
+72994 exit_group(0)                     = ?
+72994 +++ exited with 0 +++
+72993 <... wait4 resumed>, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 72994
+72993 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+72993 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72994, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+72993 wait4(-1, 0x7fffa92212d0, WNOHANG, NULL) = -1 ECHILD (No child processes)
+72993 exit_group(0)                     = ?
+72993 +++ exited with 0 +++

@@ -1,0 +1,28 @@
+Breakpoint 1 at 0xad3c0: file ./echo.def, line 116.
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, echo_builtin (list=0x5555556c15e0) at ./echo.def:116
+116	  do_v9 = xpg_echo;
+$1 = {name = 0x5555556c1150 "greeting", value = 0x5555556c11c0 "hello", exportstr = 0x0, dynamic_value = 0x0, assign_func = 0x0, attributes = 0, context = 0}
+0x5555556c1110:	0x00005555556c1150	0x00005555556c11c0
+0x5555556c1120:	0x0000000000000000	0x0000000000000000
+0x5555556c1130:	0x0000000000000000	0x0000000000000000
+0x5555556c11c0:	"hello"
+$2 = {name = 0x0, scope = 0, flags = 0, up = 0x0, down = 0x0, table = 0x5555556ac7c0}
+$3 = {bucket_array = 0x5555556ac7e0, nbuckets = 1024, nentries = 119}
+$4 = 1540195120
+$5 = 816
+$6 = {next = 0x0, key = 0x5555556c1170 "greeting", data = 0x5555556c1110, khash = 1540195120, times_found = 5}
+$7 = {max_index = 2, num_elements = 3, head = 0x5555556c1370, lastref = 0x5555556c1290}
+$8 = {ind = 0, value = 0x5555556c1560 "zero", next = 0x5555556c1260, prev = 0x5555556c1370}
+$9 = 0x5555556c0e00 "hello"
+#0  echo_builtin (list=0x5555556c15e0) at ./echo.def:116
+#1  0x000055555559e399 in execute_builtin (builtin=builtin@entry=0x5555556013c0 <echo_builtin>, words=words@entry=0x5555556c1820, flags=flags@entry=32832, subshell=subshell@entry=0) at execute_cmd.c:5097
+#2  0x00005555555a47b2 in execute_builtin_or_function (words=0x5555556c1820, builtin=0x5555556013c0 <echo_builtin>, var=0x0, redirects=0x0, fds_to_close=0x5555556c0d20, flags=32832) at execute_cmd.c:5643
+#3  execute_simple_command (simple_command=0x5555556c0ca0, pipe_in=<optimized out>, pipe_out=<optimized out>, async=<optimized out>, fds_to_close=0x5555556c0d20) at execute_cmd.c:4856
+#4  execute_command_internal (command=<optimized out>, asynchronous=asynchronous@entry=0, pipe_in=pipe_in@entry=-1, pipe_out=pipe_out@entry=-1, fds_to_close=fds_to_close@entry=0x5555556c0d20) at execute_cmd.c:938
+#5  0x00005555555a73c9 in execute_connection (command=0x5555556c0cf0, asynchronous=0, pipe_in=-1, pipe_out=-1, fds_to_close=0x5555556c0d20) at execute_cmd.c:2887
+#6  0x00005555555a20f6 in execute_command_internal (command=0x5555556c0cf0, asynchronous=asynchronous@entry=0, pipe_in=pipe_in@entry=-1, pipe_out=pipe_out@entry=-1, fds_to_close=fds_to_close@entry=0x5555556c0d20) at execute_cmd.c:1117
+#7  0x0000555555603a89 in parse_and_execute (string=<optimized out>, from_file=from_file@entry=0x55555566d634 "-c", flags=flags@entry=20) at evalstring.c:567
+#8  0x0000555555587e5c in run_one_command (command=0x7fffffffde0d "greeting=hello; a=(zero one two); echo $greeting") at shell.c:1483
+#9  0x0000555555586bf6 in main (argc=4, argv=0x7fffffffd9b8, env=0x7fffffffd9e0) at shell.c:768

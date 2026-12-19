@@ -1,0 +1,158 @@
+/* offset      |    size */  type = struct command {
+/*      0      |       4 */    enum command_type type;
+/*      4      |       4 */    int flags;
+/*      8      |       4 */    int line;
+/* XXX  4-byte hole      */
+/*     16      |       8 */    REDIRECT *redirects;
+/*     24      |       8 */    union {
+/*                     8 */        struct for_com *For;
+/*                     8 */        struct case_com *Case;
+/*                     8 */        struct while_com *While;
+/*                     8 */        struct if_com *If;
+/*                     8 */        struct connection *Connection;
+/*                     8 */        struct simple_com *Simple;
+/*                     8 */        struct function_def *Function_def;
+/*                     8 */        struct group_com *Group;
+/*                     8 */        struct select_com *Select;
+/*                     8 */        struct arith_com *Arith;
+/*                     8 */        struct cond_com *Cond;
+/*                     8 */        struct arith_for_com *ArithFor;
+/*                     8 */        struct subshell_com *Subshell;
+/*                     8 */        struct coproc_com *Coproc;
+
+                                   /* total size (bytes):    8 */
+                               } value;
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct simple_com {
+/*      0      |       4 */    int flags;
+/*      4      |       4 */    int line;
+/*      8      |       8 */    WORD_LIST *words;
+/*     16      |       8 */    REDIRECT *redirects;
+
+                               /* total size (bytes):   24 */
+                             }
+/* offset      |    size */  type = struct word_list {
+/*      0      |       8 */    struct word_list *next;
+/*      8      |       8 */    WORD_DESC *word;
+
+                               /* total size (bytes):   16 */
+                             }
+/* offset      |    size */  type = struct word_desc {
+/*      0      |       8 */    char *word;
+/*      8      |       4 */    int flags;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):   16 */
+                             }
+/* offset      |    size */  type = struct connection {
+/*      0      |       4 */    int ignore;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    COMMAND *first;
+/*     16      |       8 */    COMMAND *second;
+/*     24      |       4 */    int connector;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct redirect {
+/*      0      |       8 */    struct redirect *next;
+/*      8      |       8 */    REDIRECTEE redirector;
+/*     16      |       4 */    int rflags;
+/*     20      |       4 */    int flags;
+/*     24      |       4 */    enum r_instruction instruction;
+/* XXX  4-byte hole      */
+/*     32      |       8 */    REDIRECTEE redirectee;
+/*     40      |       8 */    char *here_doc_eof;
+
+                               /* total size (bytes):   48 */
+                             }
+/* offset      |    size */  type = struct variable {
+/*      0      |       8 */    char *name;
+/*      8      |       8 */    char *value;
+/*     16      |       8 */    char *exportstr;
+/*     24      |       8 */    sh_var_value_func_t *dynamic_value;
+/*     32      |       8 */    sh_var_assign_func_t *assign_func;
+/*     40      |       4 */    int attributes;
+/*     44      |       4 */    int context;
+
+                               /* total size (bytes):   48 */
+                             }
+/* offset      |    size */  type = struct hash_table {
+/*      0      |       8 */    BUCKET_CONTENTS **bucket_array;
+/*      8      |       4 */    int nbuckets;
+/*     12      |       4 */    int nentries;
+
+                               /* total size (bytes):   16 */
+                             }
+/* offset      |    size */  type = struct bucket_contents {
+/*      0      |       8 */    struct bucket_contents *next;
+/*      8      |       8 */    char *key;
+/*     16      |       8 */    void *data;
+/*     24      |       4 */    unsigned int khash;
+/*     28      |       4 */    int times_found;
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct array {
+/*      0      |       8 */    arrayind_t max_index;
+/*      8      |       8 */    arrayind_t num_elements;
+/*     16      |       8 */    struct array_element *head;
+/*     24      |       8 */    struct array_element *lastref;
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct array_element {
+/*      0      |       8 */    arrayind_t ind;
+/*      8      |       8 */    char *value;
+/*     16      |       8 */    struct array_element *next;
+/*     24      |       8 */    struct array_element *prev;
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct builtin {
+/*      0      |       8 */    char *name;
+/*      8      |       8 */    sh_builtin_func_t *function;
+/*     16      |       4 */    int flags;
+/* XXX  4-byte hole      */
+/*     24      |       8 */    char * const *long_doc;
+/*     32      |       8 */    const char *short_doc;
+/*     40      |       8 */    char *handle;
+
+                               /* total size (bytes):   48 */
+                             }
+/* offset      |    size */  type = struct process {
+/*      0      |       8 */    struct process *next;
+/*      8      |       4 */    pid_t pid;
+/*     12      |       4 */    WAIT status;
+/*     16      |       4 */    int running;
+/*     20      |       4 */    int flags;
+/*     24      |       8 */    char *command;
+
+                               /* total size (bytes):   32 */
+                             }
+/* offset      |    size */  type = struct job {
+/*      0      |       8 */    char *wd;
+/*      8      |       8 */    PROCESS *pipe;
+/*     16      |       4 */    pid_t pgrp;
+/*     20      |       4 */    JOB_STATE state;
+/*     24      |       4 */    int flags;
+/* XXX  4-byte hole      */
+/*     32      |       8 */    COMMAND *deferred;
+/*     40      |       8 */    sh_vptrfunc_t *j_cleanup;
+/*     48      |       8 */    void *cleanarg;
+
+                               /* total size (bytes):   56 */
+                             }
+/* offset      |    size */  type = struct var_context {
+/*      0      |       8 */    char *name;
+/*      8      |       4 */    int scope;
+/*     12      |       4 */    int flags;
+/*     16      |       8 */    struct var_context *up;
+/*     24      |       8 */    struct var_context *down;
+/*     32      |       8 */    HASH_TABLE *table;
+
+                               /* total size (bytes):   40 */
+                             }
+Line 4483 of "execute_cmd.c" starts at address 0x4e6fd <execute_command_internal+3309> and ends at 0x4e719 <execute_command_internal+3337>.

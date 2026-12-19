@@ -1,0 +1,7 @@
+getppid syscall      0.1403 us        503 ticks
+fork+wait   0 MB       165.3 us     593958 ticks
+fork+wait   1 MB       233.0 us     837304 ticks
+fork+wait   4 MB       297.4 us    1068597 ticks
+fork+wait  16 MB       346.3 us    1244151 ticks
+fork+wait  64 MB       438.1 us    1574181 ticks
+fork+exec+wait        505.1 us    1814618 ticks

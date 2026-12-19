@@ -1,0 +1,16 @@
+while read -r l; do :; done < nums                                           75.45 ms     3.772 us/iter
+cat nums | while read -r l; do :; done                                       92.39 ms     4.619 us/iter
+mapfile -t a < nums; for l in "${a[@]}"; do :; done                          31.00 ms     1.550 us/iter
+s=0; while read -r l; do ((s+=l)); done < nums; echo $s                      83.13 ms     4.157 us/iter
+awk '{s+=$1} END{print s}' nums                                               5.34 ms     0.267 us/iter
+for ((i=0;i<1000;i++)); do x=$(basename /a/b/c); done                       759.76 ms   759.763 us/iter
+p=/a/b/c; for ((i=0;i<100000;i++)); do x=${p##*/}; done                     250.36 ms     2.504 us/iter
+f(){ :; }; for ((i=0;i<100000;i++)); do f; done                             305.80 ms     3.058 us/iter
+for ((i=0;i<100000;i++)); do [ 1 -lt 2 ]; done                              237.38 ms     2.374 us/iter
+for ((i=0;i<100000;i++)); do [[ 1 -lt 2 ]]; done                            161.31 ms     1.613 us/iter
+for ((i=0;i<100000;i++)); do ((1<2)); done                                  126.53 ms     1.265 us/iter
+a=({0..49999}); :                                                            28.14 ms 28136.665 us/iter
+a=({0..49999}); for ((i=0;i<20000;i++)); do x=${a[i]}; done                  75.52 ms     3.776 us/iter
+a=({0..49999}); for ((i=0;i<2000;i++)); do x=${a[(i*12347)%50000]}; done    123.81 ms    61.907 us/iter
+declare -A h; for ((i=0;i<20000;i++)); do h[k$i]=$i; done                    43.40 ms     2.170 us/iter
+:                                                                             0.79 ms   785.991 us/iter

@@ -1,0 +1,3 @@
+73036 execve("/bin/bash", ["/bin/bash", "--norc", "-c", "ls"], 0x7ffcac153940 /* 74 vars */) = 0
+73036 execve("/usr/bin/ls", ["ls"], 0x558036929b60 /* 74 vars */) = 0
+73036 +++ exited with 0 +++

@@ -1,0 +1,12 @@
+:                                            723405 instructions
+:; :                                         733620 instructions
+:; :; :                                      743608 instructions
+:; true                                      734700 instructions
+:; x=hello                                   740909 instructions
+:; echo hello                                740424 instructions
+:; printf "%s\n" hello                       747469 instructions
+:; [ 1 -lt 2 ]                               750054 instructions
+:; [[ 1 -lt 2 ]]                             738320 instructions
+:; ((1<2))                                   731778 instructions
+:; for ((i=0;i<100;i++)); do :; done         2106304 instructions
+:; for i in {1..100}; do :; done             1765908 instructions

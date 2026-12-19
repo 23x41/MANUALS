@@ -1,0 +1,13 @@
+:                                                              0.79 ms total    792.816 us/iter
+for ((i=0;i<100000;i++)); do :; done                         160.55 ms total      1.605 us/iter
+i=0; while [ $i -lt 100000 ]; do i=$((i+1)); done            287.16 ms total      2.872 us/iter
+i=0; while [[ $i -lt 100000 ]]; do ((i++)); done             158.02 ms total      1.580 us/iter
+for i in {1..100000}; do :; done                             128.07 ms total      1.281 us/iter
+for i in {1..1000}; do x=$(echo hi); done                    317.88 ms total    317.879 us/iter
+for i in {1..1000}; do x=${ echo hi; }; done                  19.17 ms total     19.172 us/iter
+for i in {1..1000}; do /usr/bin/true; done                   518.57 ms total    518.570 us/iter
+for i in {1..1000}; do (:); done                             259.67 ms total    259.675 us/iter
+for i in {1..1000}; do echo hi | cat; done                   780.93 ms total    780.932 us/iter
+a=(); for ((i=0;i<100000;i++)); do a[i]=$i; done             213.57 ms total      2.136 us/iter
+s=; for ((i=0;i<100000;i++)); do s+=x; done                  178.67 ms total      1.787 us/iter
+s=; for ((i=0;i<20000;i++)); do s=$s"x"; done                537.79 ms total     26.889 us/iter
